@@ -1,0 +1,18 @@
+import json
+
+data = [
+    {"sensor": "T-01", "time": "08:00", "value": 21.5},
+    {"sensor": "H-02", "time": "08:00", "value": 64}
+]
+
+filename = "GI_Data_DataSet_v01_2026-12-16.json"
+
+with open(filename, "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+# Перевірка валідності
+with open(filename, "r", encoding="utf-8") as f:
+    checked = json.load(f)
+
+print("JSON валідний! Записів:", len(checked))
+print(checked)
